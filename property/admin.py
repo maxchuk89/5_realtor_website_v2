@@ -15,5 +15,9 @@ class FlatAdmin(admin.ModelAdmin):
         'created_at'
     ]
 
+    list_display = ['address', 'price', 'new_building', 'construction_year', 'town']
+    list_editable = ['new_building']
+    list_display_links = ['address']
+
 
 admin.site.register(Flat, FlatAdmin)
