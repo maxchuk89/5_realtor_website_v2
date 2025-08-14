@@ -1,7 +1,6 @@
 from django.contrib import admin
 from .models import Flat
 
-
 class FlatAdmin(admin.ModelAdmin):
     search_fields = ['town', 'address', 'owner']
     readonly_fields = ['created_at']
@@ -18,6 +17,8 @@ class FlatAdmin(admin.ModelAdmin):
     list_display = ['address', 'price', 'new_building', 'construction_year', 'town']
     list_editable = ['new_building']
     list_display_links = ['address']
+
+    list_filter = ['new_building', 'has_balcony', 'active', 'rooms_number', 'construction_year', 'town']
 
 
 admin.site.register(Flat, FlatAdmin)
