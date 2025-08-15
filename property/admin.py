@@ -7,7 +7,7 @@ class FlatAdmin(admin.ModelAdmin):
     readonly_fields = ['created_at']
 
     fields = [
-        'owner', 'owners_phonenumber',
+        'owner', 'owners_phonenumber', 'owner_pure_phone',
         'description', 'price', 'town',
         'town_district', 'address', 'floor',
         'rooms_number', 'living_area',
@@ -21,7 +21,6 @@ class FlatAdmin(admin.ModelAdmin):
     list_display_links = ['address']
 
     list_filter = ['new_building', 'has_balcony', 'active', 'rooms_number', 'construction_year', 'town']
-
     raw_id_fields = ['likes']
 
 
