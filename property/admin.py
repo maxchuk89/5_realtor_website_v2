@@ -12,6 +12,7 @@ class FlatAdmin(admin.ModelAdmin):
         'town_district', 'address', 'floor',
         'rooms_number', 'living_area',
         'has_balcony', 'active', 'construction_year',
+        'new_building', 'likes',
         'created_at'
     ]
 
@@ -20,6 +21,8 @@ class FlatAdmin(admin.ModelAdmin):
     list_display_links = ['address']
 
     list_filter = ['new_building', 'has_balcony', 'active', 'rooms_number', 'construction_year', 'town']
+
+    raw_id_fields = ['likes']
 
 
 class ComplaintAdmin(admin.ModelAdmin):

@@ -50,6 +50,12 @@ class Flat(models.Model):
 
     new_building = models.BooleanField('Новостройка', null=True, blank=True)
 
+    likes = models.ManyToManyField(
+        User,
+        verbose_name='Кто лайкнул',
+        related_name='liked_flats',
+        blank=True)
+
     def __str__(self):
         return f'{self.town}, {self.address} ({self.price}р.)'
 
