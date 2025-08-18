@@ -13,7 +13,6 @@ class OwnerFlatInline(admin.TabularInline):
 class FlatAdmin(admin.ModelAdmin):
     search_fields = ['town', 'address']
     readonly_fields = ['created_at']
-
     fields = [
         'description', 'price', 'town',
         'town_district', 'address', 'floor',
@@ -22,7 +21,6 @@ class FlatAdmin(admin.ModelAdmin):
         'new_building', 'likes',
         'created_at'
     ]
-
     list_display = ['address', 'price', 'new_building', 'construction_year', 'town']
     list_editable = ['new_building']
     list_display_links = ['address']
@@ -32,7 +30,7 @@ class FlatAdmin(admin.ModelAdmin):
 
 
 class ComplaintAdmin(admin.ModelAdmin):
-    raw_id_fields = ['flat', 'user']
+    raw_id_fields = ['flat', 'complainant']
 
 
 class OwnerAdmin(admin.ModelAdmin):
