@@ -19,7 +19,7 @@ class FlatAdmin(admin.ModelAdmin):
         'rooms_number', 'living_area',
         'has_balcony', 'active', 'construction_year',
         'new_building', 'likes',
-        'created_at'
+        'created_at',
     ]
     list_display = ['address', 'price', 'new_building', 'construction_year', 'town']
     list_editable = ['new_building']
@@ -34,8 +34,8 @@ class ComplaintAdmin(admin.ModelAdmin):
 
 
 class OwnerAdmin(admin.ModelAdmin):
-    search_fields = ['name', 'owner_pure_phone', 'owners_phonenumber']
-    list_display = ['name', 'owner_pure_phone']
+    search_fields = ['name', 'pure_phone', 'phone']
+    list_display = ['name', 'pure_phone']
     raw_id_fields = ['flats']
 
 
